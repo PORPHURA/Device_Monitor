@@ -1,0 +1,19 @@
+diff --git a/idevice/src/services/dvt/remote_server.rs b/idevice/src/services/dvt/remote_server.rs
+--- a/idevice/src/services/dvt/remote_server.rs
++++ b/idevice/src/services/dvt/remote_server.rs
+@@ -1310,5 +1310,5 @@
+ impl<R: ReadWrite> Channel<'_, R> {
+     /// Converts this borrowed channel handle into an owned/shared one.
+-    pub(crate) fn detach(&self) -> OwnedChannel<R> {
++    pub fn detach(&self) -> OwnedChannel<R> {
+         OwnedChannel {
+             label: self.client.label.clone(),
+@@ -1428,7 +1428,7 @@
+     /// Calls a method on this channel and waits for the correlated reply.
+-    pub(crate) async fn call_method_with_reply(
++    pub async fn call_method_with_reply(
+         &mut self,
+         method: Option<impl Into<plist::Value>>,
+         args: Option<Vec<AuxValue>>,
+     ) -> Result<Message, IdeviceError> {
+         let identifier = self.shared.current_message.fetch_add(1, Ordering::Relaxed) + 1;

@@ -1,0 +1,15 @@
+diff --git a/idevice/src/services/dvt/message.rs b/idevice/src/services/dvt/message.rs
+--- a/idevice/src/services/dvt/message.rs
++++ b/idevice/src/services/dvt/message.rs
+@@ -648,5 +648,9 @@ impl Message {
+         };
+-        // DTX type 1 carries raw trace bytes, not an NSKeyedArchive object.
+-        let data = if buf.is_empty() || pheader.msg_type == 1 {
++        // Data messages can contain either raw trace records or archived tap samples.
++        let data = if pheader.msg_type == 1 {
++            buf.starts_with(b"bplist00")
++                .then(|| ns_keyed_archive::decode::from_bytes(&buf).ok())
++                .flatten()
++        } else if buf.is_empty() {
+             None
+         } else {

@@ -1,0 +1,13 @@
+diff --git a/idevice/src/services/dvt/message.rs b/idevice/src/services/dvt/message.rs
+--- a/idevice/src/services/dvt/message.rs
++++ b/idevice/src/services/dvt/message.rs
+@@ -646,7 +646,8 @@ impl Message {
+         } else {
+             Some(buf.clone())
+         };
+-        let data = if buf.is_empty() {
++        // DTX type 1 carries raw trace bytes, not an NSKeyedArchive object.
++        let data = if buf.is_empty() || pheader.msg_type == 1 {
+             None
+         } else {
+             Some(

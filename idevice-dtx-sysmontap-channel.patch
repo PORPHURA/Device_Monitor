@@ -1,0 +1,24 @@
+diff --git a/idevice/src/services/dvt/remote_server.rs b/idevice/src/services/dvt/remote_server.rs
+--- a/idevice/src/services/dvt/remote_server.rs
++++ b/idevice/src/services/dvt/remote_server.rs
+@@ -1071,5 +1071,17 @@ impl<R: ReadWrite + 'static> RemoteServerClient<R> {
+-        if let Some(queue) =
+-            Self::get_channel_queue_shared(shared, msg.message_header.channel).await
+-        {
++        let wire_code = msg.message_header.channel;
++        let mut queue = Self::get_channel_queue_shared(shared, wire_code).await;
++        // Server-initiated DTX dispatches may use the opposite sign of the
++        // locally opened channel. Preserve exact matches and only opt Sysmontap in.
++        if queue.is_none() && wire_code < 0 && msg.message_header.conversation_index() % 2 == 0 {
++            if let Some(local_code) = wire_code.checked_neg() {
++                let is_sysmontap = shared.channel_metadata.lock().await.get(&local_code)
++                    .is_some_and(|meta| !meta.remote &&
++                        meta.identifier == "com.apple.instruments.server.services.sysmontap");
++                if is_sysmontap {
++                    queue = Self::get_channel_queue_shared(shared, local_code).await;
++                }
++            }
++        }
++        if let Some(queue) = queue {
+             let notify = &queue.notify;
+             {
