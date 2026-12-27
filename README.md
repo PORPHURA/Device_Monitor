@@ -16,7 +16,7 @@ English · [简体中文](README.zh-CN.md)
   <a href="docs/images/gpu-details.jpg"><img src="docs/images/gpu-details.jpg" width="48%" alt="GPU details on iPad showing a shared graphics memory trend and frame-rate readings"></a>
 </p>
 
-*On-device captures · Live Overview and GPU details. The demo uses an earlier build. The current release adds 0.1 s and 0.5 s sampling.*
+*On-device captures · Live Overview and GPU details.*
 
 ## What you can do
 

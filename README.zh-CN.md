@@ -16,7 +16,7 @@
   <a href="docs/images/gpu-details.jpg"><img src="docs/images/gpu-details.jpg" width="48%" alt="iPad 实机 GPU 详情，显示共享图形内存趋势和帧率"></a>
 </p>
 
-*实机截图 · 实时概览与 GPU 详情。视频使用较早的版本录制，当前版本新增 0.1 秒和 0.5 秒采样档位。*
+*实机截图 · 实时概览与 GPU 详情。*
 
 ## 主要功能
 
