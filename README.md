@@ -1,4 +1,7 @@
-# Device Monitor
+<p align="center">
+  <img src="docs/images/app-icon.png" width="104" height="104" alt="Device Monitor app icon">
+</p>
+<h1 align="center">Device Monitor</h1>
 
 English · [简体中文](README.zh-CN.md)
 
@@ -8,7 +11,12 @@ English · [简体中文](README.zh-CN.md)
 
 [Watch the 60-second device demo on YouTube](https://youtu.be/ZQoblWhUaJM) · English on-screen captions
 
-The demo uses an earlier build. The current release adds 0.1 s and 0.5 s sampling.
+<p align="center">
+  <a href="docs/images/live-overview.jpg"><img src="docs/images/live-overview.jpg" width="48%" alt="Live Overview on iPad showing CPU, GPU, memory, storage, network, and battery"></a>
+  <a href="docs/images/gpu-details.jpg"><img src="docs/images/gpu-details.jpg" width="48%" alt="GPU details on iPad showing a shared graphics memory trend and frame-rate readings"></a>
+</p>
+
+*On-device captures · Live Overview and GPU details. The demo uses an earlier build. The current release adds 0.1 s and 0.5 s sampling.*
 
 ## What you can do
 

@@ -1,4 +1,7 @@
-# Device Monitor
+<p align="center">
+  <img src="docs/images/app-icon.png" width="104" height="104" alt="Device Monitor 应用图标">
+</p>
+<h1 align="center">Device Monitor</h1>
 
 [English](README.md) · 简体中文
 
@@ -8,7 +11,12 @@
 
 [在 YouTube 观看 60 秒实机演示](https://youtu.be/ZQoblWhUaJM) · 内嵌英文字幕
 
-视频使用较早的版本录制，当前版本新增 0.1 秒和 0.5 秒采样档位。
+<p align="center">
+  <a href="docs/images/live-overview.jpg"><img src="docs/images/live-overview.jpg" width="48%" alt="iPad 实机概览，显示 CPU、GPU、内存、存储、网络和电池"></a>
+  <a href="docs/images/gpu-details.jpg"><img src="docs/images/gpu-details.jpg" width="48%" alt="iPad 实机 GPU 详情，显示共享图形内存趋势和帧率"></a>
+</p>
+
+*实机截图 · 实时概览与 GPU 详情。视频使用较早的版本录制，当前版本新增 0.1 秒和 0.5 秒采样档位。*
 
 ## 主要功能
 
